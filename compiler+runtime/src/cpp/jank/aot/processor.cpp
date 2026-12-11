@@ -348,13 +348,19 @@ int main(int argc, const char** argv)
       }
     }
 
-#if defined(__MINGW64__)
-    linker_args.push_back(strdup("-lpthread"));
-#endif
-
-    for(auto const &library_dir : util::cli::opts.library_dirs)
+    if constexpr(jtl::current_platform == jtl::platform::windows_like)
     {
-      linker_args.push_back(strdup(util::format("-Wl,-rpath,{}", library_dir).c_str()));
+      linker_args.push_back(strdup("-Wl,-Bstatic"));
+      linker_args.push_back(strdup("-lpthread"));
+      linker_args.push_back(strdup("-Wl,-Bdynamic"));
+    }
+
+    if constexpr(!(jtl::current_platform == jtl::platform::windows_like))
+    {
+      for(auto const &library_dir : util::cli::opts.library_dirs)
+      {
+        linker_args.push_back(strdup(util::format("-Wl,-rpath,{}", library_dir).c_str()));
+      }
     }
 
     /* These are the paths Clang itself would pass to the linker (GCC install dirs, multiarch
