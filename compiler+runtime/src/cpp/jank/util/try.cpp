@@ -40,8 +40,8 @@ namespace jank::util
   {
     /* Clojure functions get turned from `clojure_core$subs_XXX_2`
      * into `clojure.core/subs (arity 2)`. */
-    if(frame.filename.ends_with(".jank") || frame.filename.ends_with(".cljc")
-       || frame.filename.starts_with("jank-repl"))
+    if(frame.filename.ends_with(".jank") || frame.filename.ends_with(".cljn")
+       || frame.filename.ends_with(".cljc") || frame.filename.starts_with("jank-repl"))
     {
 #ifdef JANK_WINDOWS_LIKE
       static std::regex const clojure_fn_name{ R"((\S+)_JJJ_(\S+)_\d+_(\d+))" };
@@ -188,6 +188,7 @@ namespace jank::util
     {
       auto const &resolved_frame(jit::resolve_materialized_object_frame(frame));
       auto const is_jank_file{ resolved_frame.filename.ends_with(".jank")
+                               || resolved_frame.filename.ends_with(".cljn")
                                || resolved_frame.filename.ends_with(".cljc") };
       auto const is_core{ is_core_lib(resolved_frame.symbol) };
       if(is_jank_file && !is_core && resolved_frame.line.has_value())

@@ -185,7 +185,7 @@ namespace jank::runtime::module
     std::filesystem::path const p{ native_transient_string{ entry.path } };
     auto const ext(p.extension().string());
     bool registered{};
-    if(ext == ".jank")
+    if(ext == ".jank" || ext == ".cljn")
     {
       registered = true;
       loader::entry e;
